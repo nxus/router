@@ -226,13 +226,13 @@ class Router extends NxusModule {
 
   /**
    * Adds a path to serve static files.
-   * @param {string} prefix The path at which the static files will be accessible. For example: "/js"
+   * @param {string} prefix The path at which the static files will be accessible. For example: "/js". A missing leading slash is added.
    * @param {string} path   A fully resolved path.
    */
   staticRoute (prefix, path) {
     this.log.debug('Adding static route', prefix)
     let method = 'use'
-    let route = prefix
+    let route = _.isString(prefix) && !prefix.startsWith('/') ? '/' + prefix : prefix
     let handler = express.static(path)
     this._staticStack.push({method, route, handler})
     if(this.registered) this._registerRoute({method, route, handler})
