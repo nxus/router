@@ -59,6 +59,14 @@ describe("Router", () => {
     });
   });
 
+  describe("Static routes", () => {
+    it("should add a missing leading slash to the prefix", () => {
+      router.staticRoute('assets', __dirname)
+      router.staticRoute('/js', __dirname)
+      router._staticStack.map((r) => r.route).should.eql(['/assets', '/js'])
+    });
+  });
+
   describe("Providers", () => {
     it("should return an expressApp", () => {
       routerProxy.getExpressApp().then((expressapp) => {
